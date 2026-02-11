@@ -1,0 +1,318 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Arial', sans-serif;
+    overflow: hidden;
+}
+
+/* FIRST PAGE STYLING */
+.first-page {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.container {
+    text-align: center;
+}
+
+.question-box {
+    background: rgba(255, 255, 255, 0.95);
+    padding: 60px 80px;
+    border-radius: 20px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    animation: slideIn 0.6s ease-out;
+}
+
+.question-box h1 {
+    font-size: 48px;
+    color: #e91e63;
+    margin-bottom: 40px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.buttons-container {
+    display: flex;
+    gap: 40px;
+    justify-content: center;
+}
+
+.btn {
+    padding: 18px 50px;
+    font-size: 24px;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.btn-yes {
+    background: #ff69b4;
+    color: white;
+    box-shadow: 0 10px 30px rgba(255, 105, 180, 0.4);
+}
+
+.btn-yes:hover {
+    background: #ff1493;
+    transform: scale(1.1);
+    box-shadow: 0 15px 40px rgba(255, 105, 180, 0.6);
+}
+
+.btn-no {
+    background: #cccccc;
+    color: #333;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+
+.btn-no:hover {
+    background: #999;
+    transform: scale(0.95);
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateY(-50px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* YES PAGE STYLING */
+.yes-page {
+    background: linear-gradient(to bottom, #ff6b9d 0%, #feca57 25%, #ff9ff3 50%, #54a0ff 75%, #48dbfb 100%);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+}
+
+@keyframes float {
+    0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 0;
+    }
+    10% { opacity: 1; }
+    90% { opacity: 1; }
+    100% { transform: translateY(-100vh) rotate(360deg); opacity: 0; }
+}
+
+.floating-item {
+    position: absolute;
+    font-size: 40px;
+    animation: float linear infinite;
+    pointer-events: none;
+}
+
+.heart { animation-duration: 8s; }
+.rose { animation-duration: 10s; }
+.strawberry { animation-duration: 9s; }
+
+.yes-content {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 10;
+    text-align: center;
+}
+
+.message-box {
+    background: rgba(255, 255, 255, 0.95);
+    padding: 50px 60px;
+    border-radius: 20px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    max-width: 600px;
+    animation: slideIn 0.8s ease-out 0.3s backwards;
+    border: 3px solid #ff69b4;
+}
+
+.message-box h1 {
+    font-size: 42px;
+    color: #ff1493;
+    margin-bottom: 30px;
+    font-weight: bold;
+}
+
+.love-message {
+    font-size: 18px;
+    color: #333;
+    line-height: 1.8;
+    letter-spacing: 0.5px;
+    font-style: italic;
+}
+
+/* NO PAGE STYLING */
+.no-page {
+    background: 
+        linear-gradient(rgba(0,0,0,0.25), rgba(0,0,0,0.25)),
+        url("couple-glowing-broken-heart-4k-s0xq6sntn2oi2dyd.jpg") center/cover no-repeat;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+    animation: bgZoom 60s ease-in-out infinite alternate;
+}
+
+@keyframes bgZoom {
+    0% { background-size: 100% 100%; }
+    50% { background-size: 105% 105%; }
+    100% { background-size: 100% 100%; }
+}
+
+.no-container {
+    text-align: center;
+}
+
+.no-message-box {
+    background: rgba(255, 255, 255, 0.18);
+    backdrop-filter: blur(16px) saturate(200%);
+    -webkit-backdrop-filter: blur(16px) saturate(200%);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    padding: 45px 60px;
+    border-radius: 25px;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.3), 0 0 20px rgba(255,105,180,0.2);
+    animation: slideIn 0.6s ease-out;
+    max-width: 700px;
+    max-height: 70vh;
+    overflow-y: auto;
+}
+
+.no-message-box h1 {
+    font-size: 40px;
+    color: #fff;
+    margin-bottom: 25px;
+    font-weight: bold;
+    text-shadow: 0 3px 8px rgba(0,0,0,0.4);
+}
+
+.warning-message {
+    font-size: 18px;
+    color: #f5f5f5;
+    line-height: 1.8;
+    margin-bottom: 30px;
+    text-shadow: 0 1px 3px rgba(0,0,0,0.35);
+}
+
+.btn-yes-only {
+    padding: 18px 50px;
+    font-size: 24px;
+    background: #ff69b4;
+    color: white;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    box-shadow: 0 10px 30px rgba(255, 105, 180, 0.4);
+}
+
+.btn-yes-only:hover {
+    background: #ff1493;
+    transform: scale(1.1);
+    box-shadow: 0 15px 40px rgba(255, 105, 180, 0.6);
+}
+
+/* Scrollbar styling */
+.no-message-box::-webkit-scrollbar {
+    width: 6px;
+}
+.no-message-box::-webkit-scrollbar-thumb {
+    background: rgba(255, 105, 180, 0.6);
+    border-radius: 10px;
+}
+
+/* Sad floating emojis */
+.sad-float-container {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 1;
+}
+
+.sad-emoji {
+    position: absolute;
+    font-size: 36px;
+    animation: sadFloat 9s linear infinite;
+    opacity: 0;
+}
+
+@keyframes sadFloat {
+    0% {
+        transform: translateY(100vh) scale(0.8);
+        opacity: 0;
+    }
+    10% { opacity: 1; }
+    90% { opacity: 1; }
+    100% {
+        transform: translateY(-10vh) scale(1.2);
+        opacity: 0;
+    }
+}
+
+.sad-emoji:nth-child(1) { left: 5%; animation-duration: 10s; }
+.sad-emoji:nth-child(2) { left: 15%; animation-duration: 9s; }
+.sad-emoji:nth-child(3) { left: 25%; animation-duration: 11s; }
+.sad-emoji:nth-child(4) { left: 40%; animation-duration: 8s; }
+.sad-emoji:nth-child(5) { left: 55%; animation-duration: 12s; }
+.sad-emoji:nth-child(6) { left: 70%; animation-duration: 9s; }
+.sad-emoji:nth-child(7) { left: 85%; animation-duration: 10s; }
+.sad-emoji:nth-child(8) { left: 95%; animation-duration: 11s; }
+
+/* Responsive */
+@media (max-width: 768px) {
+    .question-box {
+        padding: 40px 30px;
+    }
+
+    .question-box h1 {
+        font-size: 32px;
+    }
+
+    .buttons-container {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .btn {
+        padding: 15px 40px;
+        font-size: 18px;
+    }
+
+    .message-box,
+    .no-message-box {
+        padding: 30px 20px;
+        max-width: 90%;
+    }
+
+    .message-box h1,
+    .no-message-box h1 {
+        font-size: 28px;
+    }
+
+    .love-message,
+    .warning-message {
+        font-size: 14px;
+    }
+}

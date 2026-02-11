@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>You Said Yes! 💕</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <style>
+        body.yes-page {
+            background: url('{{ url_for('static', filename='background.jpg') }}') no-repeat center center fixed;
+            background-size: 120% 100%;
+            background-position: center;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            overflow: auto;
+            padding: 20px;
+        }
+
+        body.yes-page::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.05);
+            z-index: 1;
+        }
+
+        .yes-content {
+            position: relative;
+            z-index: 10;
+            width: 100%;
+            max-width: 900px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: auto;
+        }
+
+        .message-box {
+            position: relative;
+            z-index: 10;
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            padding: 50px 60px;
+            border-radius: 20px;
+            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.20);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            max-width: 100%;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+            animation: slideIn 0.8s ease-out 0.3s backwards;
+        }
+
+        .message-box h1 {
+            font-size: 42px;
+            color: #ff1493;
+            margin-bottom: 30px;
+            font-weight: bold;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .love-message {
+            font-size: 18px;
+            color: #fff;
+            line-height: 1.8;
+            letter-spacing: 0.5px;
+            font-style: italic;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.5);
+        }
+
+        .floating-item {
+            position: fixed;
+            font-size: 40px;
+            pointer-events: none;
+            z-index: 5;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(0) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .heart {
+            animation: float 8s linear infinite;
+        }
+
+        .rose {
+            animation: float 10s linear infinite;
+        }
+
+        .strawberry {
+            animation: float 9s linear infinite;
+        }
+
+        .floating-item:nth-child(1) {
+            left: 10%;
+            animation-delay: 0s;
+        }
+
+        .floating-item:nth-child(2) {
+            left: 20%;
+            animation-delay: 1s;
+        }
+
+        .floating-item:nth-child(3) {
+            left: 30%;
+            animation-delay: 2s;
+        }
+
+        .floating-item:nth-child(4) {
+            left: 40%;
+            animation-delay: 1.5s;
+        }
+
+        .floating-item:nth-child(5) {
+            left: 50%;
+            animation-delay: 0.5s;
+        }
+
+        .floating-item:nth-child(6) {
+            left: 60%;
+            animation-delay: 2.5s;
+        }
+
+        .floating-item:nth-child(7) {
+            left: 70%;
+            animation-delay: 1.2s;
+        }
+
+        .floating-item:nth-child(8) {
+            left: 80%;
+            animation-delay: 2s;
+        }
+
+        .floating-item:nth-child(9) {
+            left: 90%;
+            animation-delay: 0.8s;
+        }
+
+        .floating-item:nth-child(10) {
+            left: 15%;
+            animation-delay: 2.2s;
+        }
+
+        /* Scrollbar styling for message box */
+        .message-box::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        .message-box::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+        }
+
+        .message-box::-webkit-scrollbar-thumb {
+            background: rgba(255, 105, 180, 0.5);
+            border-radius: 10px;
+        }
+
+        .message-box::-webkit-scrollbar-thumb:hover {
+            background: rgba(255, 105, 180, 0.8);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .message-box {
+                padding: 30px 20px;
+                max-width: 95%;
+            }
+
+            .message-box h1 {
+                font-size: 28px;
+            }
+
+            .love-message {
+                font-size: 14px;
+            }
+        }
+    </style>
+</head>
+<body class="yes-page">
+    <!-- Floating hearts, roses, and strawberries -->
+    <div class="floating-item heart">❤️</div>
+    <div class="floating-item heart">❤️</div>
+    <div class="floating-item heart">❤️</div>
+    <div class="floating-item heart">❤️</div>
+    <div class="floating-item rose">🌹</div>
+    <div class="floating-item rose">🌹</div>
+    <div class="floating-item strawberry">🍓</div>
+    <div class="floating-item strawberry">🍓</div>
+    <div class="floating-item heart">❤️</div>
+    <div class="floating-item rose">🌹</div>
+
+    <!-- Background Music -->
+    <audio autoplay loop volume="0.5">
+        <source src="{{ url_for('static', filename='background-music.mpeg') }}" type="audio/mpeg">
+        Your browser does not support the audio element.
+    </audio>
+
+    <div class="yes-content">
+        <div class="message-box">
+            <h1>💕 I Love You 💕</h1>
+            <p class="love-message">
+                To My Baby, My Sweet Vampire 🧛‍♀️🍓
+                <br><br>
+                Even though we live in different time zones—when you wake up and I fall asleep—my heart somehow stays in sync with yours. No distance, no clock, no night or morning can stop me from thinking about you every single day.
+                <br><br>
+                We haven't met in person yet, but you already feel like home to me. You are more than I deserve, and even if the world offers you a thousand better options, my heart has only chosen you. I don't want anyone else—only you.
+                <br><br>
+                I'm sorry for every time I've hurt you, knowingly or unknowingly. If love is effort, patience, and choosing someone again and again, then I promise I'll always try my best for you, till the end—whatever that end looks like.
+                <br><br>
+                My sweet vegetarian girl who loves tacos 🌮 and strawberries 🍓—you are the only person I've ever opened my heart to completely. With you, I'm real. With you, I'm safe.
+                <br><br>
+                I'm scared of losing you, baby, because I love you more than you can imagine. And if one day destiny lets us meet in person, you'll see it—in my eyes, in my touch, in the way I look at you like you're my whole world.
+                <br><br>
+                Happy Valentine's Day, my love.
+                <br>
+                I love you, baby 🥰❤️
+                <br><br>
+                Across time zones, across miles—my heart chose you.
+            </p>
+        </div>
+    </div>
+</body>
+</html>

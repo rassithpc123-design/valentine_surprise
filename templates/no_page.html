@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Oh No! 🥺</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="no-page">
+
+    <!-- Background music -->
+    <audio autoplay loop>
+        <source src="{{ url_for('static', filename='sad-music.mp3') }}" type="audio/mpeg">
+    </audio>
+
+    <!-- Floating sad emojis -->
+    <div class="sad-float-container">
+        <div class="sad-emoji">😢</div>
+        <div class="sad-emoji">😭</div>
+        <div class="sad-emoji">💔</div>
+        <div class="sad-emoji">😞</div>
+        <div class="sad-emoji">🥺</div>
+    </div>
+
+    <div class="no-container">
+        <div class="no-message-box">
+            <h1>Mommy, Mommy… 💕</h1>
+            <p class="warning-message">
+                Daddy worked hard on this surprise and you press NO? 🥺<br>
+                That’s bold. Very bold.<br>
+                I didn’t know we were choosing chaos today.<br><br>
+
+                You really looked at all this effort, all this love, all this Valentine energy…<br>
+                and said, “Nope.” 😭<br><br>
+
+                That’s okay though. I’m going to assume your finger slipped.<br>
+                Because there’s no way my beautiful Mommy would actually reject something made just for her. 💘<br><br>
+
+                So here’s what we’re going to do…<br>
+                You’re going to go back,<br>
+                take a deep breath,<br>
+                smile a little,<br>
+                and press <strong>YES</strong> like the queen you are. 😌👑<br><br>
+
+                Daddy will be patiently waiting. 💞
+            </p>
+
+            <form method="GET" action="/yes-from-no">
+                <button type="submit" class="btn btn-yes-only">
+                    YES ❤️ (The Only Option)
+                </button>
+            </form>
+        </div>
+    </div>
+
+</body>
+</html>
